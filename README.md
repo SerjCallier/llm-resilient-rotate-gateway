@@ -3,7 +3,7 @@
 [![CI](https://github.com/SerjCallier/llm-resilient-rotate-gateway/actions/workflows/ci.yml/badge.svg)](https://github.com/SerjCallier/llm-resilient-rotate-gateway/actions)
 ![Node.js](https://img.shields.io/badge/node-%3E%3D20.0.0-brightgreen.svg)
 ![Zero Deps](https://img.shields.io/badge/dependencies-0%20runtime-blue.svg)
-![Tests](https://img.shields.io/badge/tests-8%2F8%20passing-brightgreen.svg)
+![Tests](https://img.shields.io/badge/tests-9%2F9%20passing-brightgreen.svg)
 ![License](https://img.shields.io/badge/license-MIT-green.svg)
 
 **English** | [Español](README.es.md)
@@ -148,11 +148,14 @@ Requires **Node.js 20+**. No API keys or `npm install` needed.
 git clone https://github.com/SerjCallier/llm-resilient-rotate-gateway.git
 cd llm-resilient-rotate-gateway
 
-# Run deterministic unit test suite (key rotation, cooldowns, failover, SSE masking)
+# Run deterministic unit & HTTP/SSE integration test suite
 npm test
 
 # Run 500-request load distribution & failover benchmark
 npm run demo
+
+# Start native Node OpenAI-compatible HTTP/SSE gateway server (GET /health, POST /v1/chat/completions)
+npm start
 ```
 
 Observed benchmark output (`node src/demo.js`):
@@ -189,9 +192,12 @@ llm-resilient-rotate-gateway/
 ├── src/
 │   ├── key-rotator.js              # Weighted least-used pool, cooldowns & ThoughtSignatureStore
 │   ├── failover-router.js          # Cycle-safe cross-vendor cascade & SseStreamRewriter
+│   ├── server.js                   # Native Node HTTP/SSE OpenAI-compatible gateway (/health, /v1/chat/completions)
 │   ├── index.js                    # Public module exports
 │   └── demo.js                     # Offline 500-request benchmark & SSE demo
-├── tests/gateway.test.js           # 8 offline unit tests (node --test)
+├── tests/
+│   ├── gateway.test.js             # 8 offline unit tests (node --test)
+│   └── server.test.js              # Live HTTP/SSE failover & model masking integration test
 ├── config.example.json             # Minimal non-sensitive routing config
 ├── .env.example                    # Placeholder API keys template
 ├── README.md                       # English documentation

@@ -3,7 +3,7 @@
 [![CI](https://github.com/SerjCallier/llm-resilient-rotate-gateway/actions/workflows/ci.yml/badge.svg)](https://github.com/SerjCallier/llm-resilient-rotate-gateway/actions)
 ![Node.js](https://img.shields.io/badge/node-%3E%3D20.0.0-brightgreen.svg)
 ![Cero Deps](https://img.shields.io/badge/dependencias-0%20runtime-blue.svg)
-![Tests](https://img.shields.io/badge/tests-8%2F8%20pasando-brightgreen.svg)
+![Tests](https://img.shields.io/badge/tests-9%2F9%20pasando-brightgreen.svg)
 ![Licencia](https://img.shields.io/badge/license-MIT-green.svg)
 
 [English](README.md) | **Español**
@@ -94,11 +94,14 @@ Requiere **Node.js 20+**. No necesita claves API ni `npm install`.
 git clone https://github.com/SerjCallier/llm-resilient-rotate-gateway.git
 cd llm-resilient-rotate-gateway
 
-# Ejecutar suite determinista de unit tests
+# Ejecutar suite determinista de unit tests e integración HTTP/SSE
 npm test
 
 # Ejecutar benchmark offline de 500 requests y reescritura SSE
 npm run demo
+
+# Levantar servidor gateway HTTP/SSE compatible con OpenAI (/health, /v1/chat/completions)
+npm start
 ```
 
 ---
