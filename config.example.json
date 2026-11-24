@@ -1,0 +1,48 @@
+{
+  "server": {
+    "host": "127.0.0.1",
+    "port": 4477,
+    "maxBodyBytes": 10485760
+  },
+  "rotation": {
+    "strategy": "least-used",
+    "weights": {
+      "rpm": 0.4,
+      "rpd": 0.3,
+      "tpm": 0.3
+    },
+    "keyHotRatio": 0.8,
+    "rpdBalanceDelta": 2,
+    "denseLeaseTtlMs": 15000,
+    "maxRotationsPerModel": 3
+  },
+  "cooldowns": {
+    "highDemand503Ms": 5000,
+    "regionalRpmMs": 60000,
+    "dailyQuotaResetTimezone": "America/Los_Angeles",
+    "failoverStatusCodes": [403, 404, 429, 503]
+  },
+  "providers": [
+    {
+      "id": "gemini",
+      "priority": 1,
+      "rpmCap": 15,
+      "rpdCap": 1500,
+      "models": ["gemini-2.5-pro", "gemini-2.5-flash"]
+    },
+    {
+      "id": "groq",
+      "priority": 2,
+      "rpmCap": 30,
+      "rpdCap": 14400,
+      "models": ["llama-3.3-70b-versatile", "llama-3.1-8b-instant"]
+    },
+    {
+      "id": "nvidia-nim",
+      "priority": 3,
+      "rpmCap": 40,
+      "rpdCap": 5000,
+      "models": ["meta/llama-3.3-70b-instruct"]
+    }
+  ]
+}

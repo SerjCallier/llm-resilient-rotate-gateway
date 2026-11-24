@@ -1,0 +1,28 @@
+{
+  "name": "llm-resilient-rotate-gateway",
+  "version": "1.0.0",
+  "description": "High-availability OpenAI-compatible LLM Gateway with dynamic key rotation, multi-vendor failover, sliding-window rate limiting, and SSE model masking.",
+  "main": "src/index.js",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "demo": "node src/demo.js"
+  },
+  "keywords": [
+    "llm-gateway",
+    "key-rotation",
+    "rate-limiting",
+    "failover",
+    "gemini",
+    "groq",
+    "nvidia-nim",
+    "openai-compatible",
+    "sse-streaming",
+    "resilience"
+  ],
+  "author": "Sergio Callier <callier.sergio@gmail.com>",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
