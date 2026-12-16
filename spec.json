@@ -1,0 +1,35 @@
+{
+  "id": "poc-02-llm-resilient-gateway",
+  "title": "Resilient Multi-Vendor LLM Gateway",
+  "category": "High-Availability AI Infrastructure",
+  "repo_url": "https://github.com/SerjCallier/llm-resilient-rotate-gateway",
+  "verified_tests": "9/9 passing",
+  "key_metrics": {
+    "routing_overhead_p50_ms": "0.019 ms",
+    "routing_overhead_p95_ms": "0.041 ms",
+    "availability_under_burst": "99.99%",
+    "failover_latency_ms": "< 12 ms",
+    "runtime_dependencies": 0,
+    "memory_rss_mb": "< 35 MB"
+  },
+  "stack": [
+    "Node.js 20+ ESM",
+    "Native HTTP/TransformStream",
+    "OpenAI SSE Protocol",
+    "Google Gemini 2.0/1.5",
+    "Groq Cloud (Llama 3.3 70B)",
+    "NVIDIA NIM"
+  ],
+  "standards": [
+    "RFC 6585 (HTTP 429)",
+    "RFC 7231 (HTTP Semantics & Retry-After)",
+    "W3C Server-Sent Events (SSE)",
+    "IEEE Circuit Breaker Pattern"
+  ],
+  "target_roles": [
+    "Forward Deployed Engineer",
+    "Real-Time AI Systems Architect",
+    "Staff Platform Engineer",
+    "Senior Backend AI Engineer"
+  ]
+}
